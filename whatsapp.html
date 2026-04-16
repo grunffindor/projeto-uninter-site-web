@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<!--
+  whatsapp.html — Módulo: Proteção no WhatsApp (Evite Golpes)
+  Pastoral da Pessoa Idosa — Projeto Uninter
+
+  Este arquivo segue o template padrão de "content-article".
+  Para criar uma nova aula, basta duplicar este arquivo,
+  trocar o conteúdo dentro de <article> e ajustar o <title>.
+  Não precisa mexer no CSS.
+-->
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aprenda como se proteger de golpes no WhatsApp e ativar a confirmação em duas etapas para manter sua conta segura.">
+  <meta name="theme-color" content="#1a5276">
+  <title>Proteção no WhatsApp - Portal de Inclusão Digital</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- ===================================================================
+    HEADER — Mesmo header do index. Repito o HTML aqui porque é um
+    site estático sem componentes. Se crescer muito, valeria usar
+    JavaScript para injetar o header dinamicamente, mas por agora
+    HTML puro é a escolha certa (simples, sem dependências).
+  ==================================================================== -->
+  <header class="site-header" role="banner">
+    <h1 class="site-header__title">Portal de Inclusão Digital</h1>
+    <p class="site-header__subtitle">Pastoral da Pessoa Idosa</p>
+  </header>
+
+  <!-- ===================================================================
+    MAIN — Usa a classe .content-article que define o layout padrão
+    de todas as páginas de módulo. Layout idêntico ao de memoria.html.
+  ==================================================================== -->
+  <main class="content-article" id="conteudo-principal">
+
+    <article aria-labelledby="titulo-pagina">
+
+      <!-- O h1 aqui é o título da página de conteúdo, não do site.
+           O h1 do site está no header. Essa hierarquia é correta —
+           cada "documento" (page) pode ter seu próprio h1. -->
+      <h1 id="titulo-pagina">Como se proteger de golpes no WhatsApp</h1>
+
+      <!-- ================================================================
+        SEÇÃO 1 — O Golpe da Mensagem Falsa
+        O tom aqui precisa ser empático, não alarmista. A ideia é
+        informar e empoderar, não assustar.
+      ================================================================= -->
+      <section aria-labelledby="titulo-golpe">
+        <h2 id="titulo-golpe">O Golpe da Mensagem Falsa</h2>
+
+        <p>
+          Infelizmente, existem pessoas mal-intencionadas que usam o WhatsApp
+          para enganar. Um golpe muito comum funciona assim: você recebe uma
+          mensagem de um número desconhecido dizendo ser seu filho, sua filha
+          ou neto — com uma foto parecida — pedindo dinheiro urgente porque
+          trocaram de número.
+        </p>
+
+        <p>
+          Isso é mentira. É um criminoso se passando por quem você ama.
+          <strong>Você não fez nada de errado em receber essa mensagem</strong>,
+          mas é importante saber o que fazer antes de tomar qualquer atitude.
+        </p>
+
+        <!-- Caixa de destaque para a regra mais importante da página.
+             O padrão visual (fundo amarelo + borda lateral) é reconhecível
+             e chama atenção sem ser agressivo. -->
+        <div class="highlight-rule" role="note" aria-label="Regra de ouro">
+          <p>
+            <strong>🔑 Regra de Ouro:</strong> Se um filho, filha ou neto pedir
+            dinheiro de um número novo no WhatsApp, <strong>não faça o PIX</strong>.
+            Antes de qualquer coisa, ligue para ele(a) por chamada de voz ou
+            vídeo no número antigo — o número que você já tem salvo — para
+            confirmar se é verdade. Se for seu familiar de verdade, ele vai
+            entender a precaução.
+          </p>
+        </div>
+
+        <p>
+          Em caso de dúvida, converse com um familiar de confiança antes
+          de qualquer transferência. Não existe urgência que não possa
+          esperar 5 minutos de confirmação.
+        </p>
+      </section>
+
+      <!-- ================================================================
+        SEÇÃO 2 — Confirmação em Duas Etapas
+        Passo a passo numerado com <ol> — a ordem importa aqui,
+        então <ol> é mais semântico que <ul>.
+      ================================================================= -->
+      <section aria-labelledby="titulo-2etapas">
+        <h2 id="titulo-2etapas">Ativando a Confirmação em Duas Etapas</h2>
+
+        <p>
+          A <strong>Confirmação em Duas Etapas</strong> é como uma fechadura
+          extra na porta da sua conta. Se alguém tentar entrar no seu WhatsApp
+          em outro celular, vai precisar de uma senha de 6 números que só
+          você sabe. É simples de ativar:
+        </p>
+
+        <!--
+          <ol> é a escolha certa aqui porque a ordem dos passos importa.
+          Não tem como pular da etapa 1 para a 4, o usuário precisa
+          seguir a sequência.
+        -->
+        <ol class="steps-list">
+          <li>
+            Abra o <strong>WhatsApp</strong> no seu celular e toque nos
+            <strong>três pontinhos</strong> (⋮) que ficam no canto
+            superior direito da tela.
+          </li>
+          <li>
+            No menu que aparece, toque em <strong>Configurações</strong>
+            e depois em <strong>Conta</strong>.
+          </li>
+          <li>
+            Toque em <strong>Confirmação em duas etapas</strong> e depois
+            em <strong>Ativar</strong>.
+          </li>
+          <li>
+            Crie uma <strong>senha de 6 números</strong> que você consiga
+            lembrar — como uma data importante, mas que outras pessoas não
+            adivinhem. Confirme a senha e pronto! Sua conta está mais protegida.
+          </li>
+        </ol>
+
+        <p>
+          Feito isso, o WhatsApp vai pedir essa senha de tempos em tempos
+          para confirmar que é você mesmo. Não se preocupe — isso é normal
+          e significa que a proteção está funcionando.
+        </p>
+      </section>
+
+      <!-- ================================================================
+        BOTÃO DE RETORNO — área de toque grande, texto claro
+        O min-width de 240px está no CSS para garantir que nunca fique
+        pequenininho em telas estreitas.
+      ================================================================= -->
+      <div class="back-btn-wrapper">
+        <a href="index.html" class="btn-back">
+          ← Voltar para a Página Inicial
+        </a>
+      </div>
+
+    </article>
+  </main>
+
+  <!-- Footer padrão -->
+  <footer class="site-footer" role="contentinfo">
+    <p>Portal de Inclusão Digital &mdash; Pastoral da Pessoa Idosa</p>
+    <p>Desenvolvido com carinho para facilitar a vida de quem merece todo apoio.</p>
+  </footer>
+
+</body>
+</html>

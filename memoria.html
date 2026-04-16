@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<!--
+  memoria.html — Módulo: Limpeza de Memória (Celular Lento)
+  Pastoral da Pessoa Idosa — Projeto Uninter
+
+  Template idêntico ao whatsapp.html. Isso é proposital —
+  a escalabilidade do projeto depende de manter esse padrão.
+  Nova aula = duplicar este arquivo + trocar conteúdo. Só isso.
+-->
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Celular lento? Aprenda como limpar a memória do WhatsApp e desinstalar aplicativos que você não usa mais.">
+  <meta name="theme-color" content="#1a5276">
+  <title>Limpeza de Memória - Portal de Inclusão Digital</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- ===================================================================
+    HEADER — Mesmo padrão de todas as páginas do portal.
+    Repetir o HTML aqui é o trade-off de um site estático puro —
+    sem build tools, sem server-side includes. Vale pela simplicidade.
+  ==================================================================== -->
+  <header class="site-header" role="banner">
+    <h1 class="site-header__title">Portal de Inclusão Digital</h1>
+    <p class="site-header__subtitle">Pastoral da Pessoa Idosa</p>
+  </header>
+
+  <!-- ===================================================================
+    MAIN — Mesma classe .content-article do whatsapp.html.
+    O layout vai ser idêntico automaticamente, sem nenhuma linha a mais
+    de CSS. Esse é o ponto forte do sistema de variáveis e classes.
+  ==================================================================== -->
+  <main class="content-article" id="conteudo-principal">
+
+    <article aria-labelledby="titulo-pagina">
+
+      <h1 id="titulo-pagina">Celular Lento? Como limpar a memória</h1>
+
+      <!-- ================================================================
+        SEÇÃO 1 — Limpando o WhatsApp
+        Os "bom dias" e "boa noites" com vídeos e GIFs são um problema
+        real e muito comum nesse público. Precisei ser direto mas gentil.
+      ================================================================= -->
+      <section aria-labelledby="titulo-whatsapp">
+        <h2 id="titulo-whatsapp">Limpando o WhatsApp</h2>
+
+        <p>
+          Você sabia que aqueles vídeos de "Bom Dia", "Boa Tarde" e "Boa Noite"
+          que recebemos todo dia ocupam muito espaço no celular? Com o tempo,
+          centenas desses arquivos se acumulam sem a gente perceber, e aí o
+          celular começa a ficar lento.
+        </p>
+
+        <p>
+          A boa notícia é que o próprio WhatsApp tem uma ferramenta para
+          limpar isso com segurança. Siga o caminho abaixo:
+        </p>
+
+        <!-- Aqui usei uma lista não numerada porque não é passo a passo
+             sequencial — é uma sequência de navegação nos menus,
+             mas qualquer ordem alternativa também chegaria lá.
+             Na verdade, é melhor <ol> por clareza de sequência de navegação -->
+        <ol class="steps-list">
+          <li>
+            Abra o <strong>WhatsApp</strong> e toque nos
+            <strong>três pontinhos</strong> (⋮) no canto superior direito.
+          </li>
+          <li>
+            Toque em <strong>Configurações</strong> e depois em
+            <strong>Armazenamento e dados</strong>.
+          </li>
+          <li>
+            Toque em <strong>Gerenciar armazenamento</strong>.
+            Você vai ver uma lista de conversas com o espaço que cada uma ocupa.
+          </li>
+          <li>
+            Toque em <strong>"Maiores que 5 MB"</strong> no topo da tela.
+            O WhatsApp vai mostrar os arquivos que mais pesam.
+            Selecione os que você não precisa e apague. Feito!
+          </li>
+        </ol>
+
+        <!-- Dica complementar destacada — não é alerta crítico como a
+             "regra de ouro" do WhatsApp, mas merece um pouquinho de destaque -->
+        <div class="highlight-rule" role="note" aria-label="Dica importante">
+          <p>
+            <strong>💡 Dica:</strong> Você pode fazer isso uma vez por mês,
+            como uma "faxina" do celular. Não precisa ter medo — o WhatsApp
+            só vai apagar os arquivos que você confirmar. Suas conversas
+            de texto continuam intactas.
+          </p>
+        </div>
+      </section>
+
+      <!-- ================================================================
+        SEÇÃO 2 — Desinstalando Aplicativos
+        Muitos idosos acumulam apps que nunca mais usam (jogos,
+        apps de delivery de quando um neto instalou, etc.).
+        A explicação "segurar o dedo" é intuitiva e já consagrada.
+      ================================================================= -->
+      <section aria-labelledby="titulo-desinstalar">
+        <h2 id="titulo-desinstalar">Desinstalando Aplicativos que Não Usa</h2>
+
+        <p>
+          Aplicativos instalados no celular ocupam espaço, mesmo quando
+          você não os abre. Se tiver algum app que você nunca usa — um jogo
+          antigo, por exemplo — vale a pena removê-lo. É seguro e o celular
+          fica mais ágil.
+        </p>
+
+        <p>
+          Para desinstalar um aplicativo, siga estes passos:
+        </p>
+
+        <ol class="steps-list">
+          <li>
+            Na tela inicial do celular (ou na gaveta de aplicativos),
+            <strong>segure o dedo</strong> em cima do ícone do aplicativo
+            que quer remover por 2 a 3 segundos, sem tirar o dedo da tela.
+          </li>
+          <li>
+            Vai aparecer um menu ou alguns ícones ao redor do aplicativo.
+            Toque em <strong>"Desinstalar"</strong> ou no ícone de
+            <strong>lixeira</strong> 🗑️.
+          </li>
+          <li>
+            O celular vai perguntar se você tem certeza.
+            Toque em <strong>"OK"</strong> ou <strong>"Confirmar"</strong>
+            para remover o aplicativo.
+          </li>
+        </ol>
+
+        <p>
+          Se você se arrepender depois, pode baixar o aplicativo de volta
+          pela loja de aplicativos do seu celular (Google Play ou App Store).
+          <strong>Nada é permanente — você pode desfazer quando quiser.</strong>
+        </p>
+
+        <!-- Aviso importante — deixar claro o que NÃO desinstalar evita
+             que o usuário cometa um erro por excesso de entusiasmo -->
+        <div class="highlight-rule" role="note" aria-label="Atenção">
+          <p>
+            <strong>⚠️ Atenção:</strong> Nunca desinstale aplicativos que
+            vieram de fábrica no celular (como o Telefone, Mensagens ou
+            Câmera). Se tiver dúvida se pode remover um app, pergunte
+            antes a alguém de confiança.
+          </p>
+        </div>
+      </section>
+
+      <!-- Botão de retorno — mesmo estilo do whatsapp.html -->
+      <div class="back-btn-wrapper">
+        <a href="index.html" class="btn-back">
+          ← Voltar para a Página Inicial
+        </a>
+      </div>
+
+    </article>
+  </main>
+
+  <!-- Footer padrão -->
+  <footer class="site-footer" role="contentinfo">
+    <p>Portal de Inclusão Digital &mdash; Pastoral da Pessoa Idosa</p>
+    <p>Desenvolvido com carinho para facilitar a vida de quem merece todo apoio.</p>
+  </footer>
+
+</body>
+</html>

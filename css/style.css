@@ -1,0 +1,485 @@
+/* ==========================================================================
+   style.css — Portal de Inclusão Digital - Pastoral da Pessoa Idosa
+   Autor: Projeto Uninter
+   Descrição: Folha de estilos global. Mobile-first, sem frameworks,
+              sem dependências externas. Tudo em CSS puro mesmo.
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   1. VARIÁVEIS GLOBAIS (:root)
+
+   Centralizei aqui TUDO que pode precisar de ajuste no futuro: cores,
+   fontes, espaçamentos. Se o cliente quiser mudar a cor primária de
+   azul para roxo, é só trocar um valor aqui — nada mais muda.
+   -------------------------------------------------------------------------- */
+:root {
+  /* Tipografia — uso rem porque respeita o tamanho de fonte que o usuário
+     configurou no sistema operacional. Se o idoso aumentou a fonte para 24px
+     nas configurações do celular, os rem vão escalar junto. px ignoraria isso. */
+  --font-size-base: 1.125rem;   /* ~18px no padrão de 16px do browser */
+  --font-size-lg: 1.25rem;      /* ~20px — usado em parágrafos de conteúdo */
+  --font-size-xl: 1.5rem;       /* subtítulos e destaques */
+  --font-size-h1: 2rem;         /* título principal de cada página */
+  --font-size-h2: 1.5rem;       /* subtítulos de seção */
+  --font-size-card: 1.375rem;   /* texto dentro dos cards de navegação */
+  --line-height-base: 1.75;     /* espaçamento generoso entre linhas — facilita leitura */
+  --font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Paleta de cores — escolhi alto contraste propositalmente.
+     Fundo off-white não é tão agressivo quanto branco puro, mas mantém
+     o ratio de contraste em ~14:1 com o texto escuro (muito acima do
+     mínimo WCAG AA de 4.5:1). */
+  --color-bg: #f8f9fa;           /* fundo geral da página */
+  --color-text: #212529;         /* texto principal — cinza quase preto */
+  --color-text-muted: #495057;   /* texto secundário, rodapés */
+  --color-primary: #1a5276;      /* azul escuro — botões e links ativos */
+  --color-primary-hover: #154360; /* versão mais escura para hover/focus */
+  --color-card-bg: #ffffff;      /* fundo dos cards */
+  --color-card-border: #adb5bd;  /* borda dos cards — mais escura que o padrão
+                                     para garantir contraste no fundo off-white */
+  --color-accent: #1e6b3a;       /* verde escuro — card secundário (memória) */
+  --color-accent-hover: #174f2b;
+  --color-header-bg: #1a5276;    /* mesmo azul do primário, mantém consistência */
+  --color-header-text: #ffffff;
+  --color-footer-bg: #343a40;
+  --color-footer-text: #f8f9fa;
+  --color-warning-bg: #fef9e7;   /* fundo da caixa de alerta (regra de ouro) */
+  --color-warning-border: #f39c12;
+
+  /* Espaçamentos — escala consistente, fácil de ajustar */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 0.875rem;
+  --spacing-md: 1.25rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 3rem;
+
+  /* Bordas e sombras */
+  --radius: 0.75rem;             /* arredondamento suave nos cards e botões */
+  --radius-btn: 0.5rem;
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --shadow-card-hover: 0 6px 20px rgba(0, 0, 0, 0.18);
+
+  /* Largura máxima do conteúdo — evita linhas de texto muito longas
+     (o ideal para leitura confortável é ~65-75 caracteres por linha) */
+  --max-width: 800px;
+  --max-width-wide: 960px;
+}
+
+
+/* --------------------------------------------------------------------------
+   2. RESET MÍNIMO
+
+   Não uso reset completo (Normalize, etc.) porque não preciso. Só corrijo
+   o que realmente incomoda: box-sizing e margens padrão do body.
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;  /* padding não vaza pra fora do elemento — padrão sensato */
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+/* Remove margem padrão de elementos de lista quando usados sem estilo visual */
+ul,
+ol {
+  padding-left: var(--spacing-lg);
+}
+
+
+/* --------------------------------------------------------------------------
+   3. ESTILOS BASE — CORPO E TIPOGRAFIA
+   -------------------------------------------------------------------------- */
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  /* Suaviza a renderização de fonte no macOS/iOS */
+  -webkit-font-smoothing: antialiased;
+}
+
+h1 {
+  font-size: var(--font-size-h1);
+  line-height: 1.3;
+  margin: 0 0 var(--spacing-md) 0;
+  color: var(--color-primary);
+}
+
+h2 {
+  font-size: var(--font-size-h2);
+  line-height: 1.4;
+  margin: var(--spacing-lg) 0 var(--spacing-sm) 0;
+  color: var(--color-text);
+  /* Linha decorativa embaixo do h2 — ajuda a separar visualmente as seções
+     sem adicionar elementos extras no HTML */
+  padding-bottom: 0.4rem;
+  border-bottom: 3px solid var(--color-primary);
+}
+
+p {
+  font-size: var(--font-size-lg);
+  margin: 0 0 var(--spacing-md) 0;
+}
+
+li {
+  font-size: var(--font-size-lg);
+  margin-bottom: var(--spacing-sm);
+}
+
+strong {
+  font-weight: 700;
+  /* Não mudo a cor do strong aqui — deixo isso para contextos específicos
+     onde o destaque visual é necessário (veja .highlight-rule mais abaixo) */
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: underline;  /* underline sempre — facilita identificação por idosos */
+}
+
+a:hover,
+a:focus {
+  color: var(--color-primary-hover);
+}
+
+/* Outline de foco visível — CRÍTICO para acessibilidade via teclado e
+   para quem usa switch access no celular. Nunca remover o outline sem
+   substituir por algo equivalente. */
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+  border-radius: var(--radius-btn);
+}
+
+
+/* --------------------------------------------------------------------------
+   4. HEADER DO SITE
+   -------------------------------------------------------------------------- */
+.site-header {
+  background-color: var(--color-header-bg);
+  color: var(--color-header-text);
+  padding: var(--spacing-md) var(--spacing-lg);
+  text-align: center;
+}
+
+.site-header__title {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  margin: 0;
+  color: var(--color-header-text);  /* sobrescreve o azul do h1 global aqui */
+  /* Borda não se aplica ao título do header */
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.site-header__subtitle {
+  font-size: var(--font-size-base);
+  margin: var(--spacing-xs) 0 0 0;
+  opacity: 0.9;
+}
+
+
+/* --------------------------------------------------------------------------
+   5. FOOTER DO SITE
+   -------------------------------------------------------------------------- */
+.site-footer {
+  background-color: var(--color-footer-bg);
+  color: var(--color-footer-text);
+  text-align: center;
+  padding: var(--spacing-md) var(--spacing-lg);
+  margin-top: var(--spacing-xl);
+  font-size: 0.95rem;
+}
+
+.site-footer p {
+  font-size: 0.95rem;
+  margin: 0;
+  color: var(--color-footer-text);
+}
+
+.site-footer a {
+  color: #90caf9;  /* azul claro — bom contraste no fundo escuro */
+}
+
+
+/* --------------------------------------------------------------------------
+   6. PÁGINA INICIAL — CARDS DE NAVEGAÇÃO
+
+   Os cards são <a> estilizados como blocos. Isso é semanticamente correto
+   (são links de navegação) e funciona perfeitamente com leitores de tela.
+   -------------------------------------------------------------------------- */
+.home-main {
+  max-width: var(--max-width-wide);
+  margin: 0 auto;
+  padding: var(--spacing-lg) var(--spacing-md);
+}
+
+.home-intro {
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+  padding: 0 var(--spacing-sm);
+}
+
+.home-intro__title {
+  font-size: var(--font-size-h1);
+  margin-bottom: var(--spacing-md);
+}
+
+.home-intro__text {
+  font-size: var(--font-size-lg);
+  max-width: 60ch;  /* ~60 caracteres de largura — leitura confortável */
+  margin: 0 auto;
+  color: var(--color-text-muted);
+}
+
+/* Grid dos cards — em mobile fica coluna única, em telas maiores vai pra 2 colunas */
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr;  /* mobile first: uma coluna */
+  gap: var(--spacing-lg);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* O card em si é um <a> que parece um bloco de cartão */
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background-color: var(--color-card-bg);
+  border: 2px solid var(--color-card-border);
+  border-radius: var(--radius);
+  padding: var(--spacing-lg);
+  text-decoration: none;  /* remove o underline padrão dos links */
+  color: var(--color-text);
+  box-shadow: var(--shadow-card);
+  /* Transição suave no hover — não exagerei no tempo pra não parecer lento */
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  /* min-height garante que o alvo de toque seja grande o suficiente mesmo
+     com pouco conteúdo — WCAG 2.5.5 pede 44x44px mínimo */
+  min-height: 140px;
+}
+
+.card:hover,
+.card:focus {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
+  text-decoration: none;
+}
+
+/* Variante azul (padrão) */
+.card--primary {
+  border-top: 6px solid var(--color-primary);
+}
+
+.card--primary:hover,
+.card--primary:focus {
+  border-color: var(--color-primary);
+}
+
+/* Variante verde (segundo card) */
+.card--accent {
+  border-top: 6px solid var(--color-accent);
+}
+
+.card--accent:hover,
+.card--accent:focus {
+  border-color: var(--color-accent);
+}
+
+.card__icon {
+  font-size: 2.5rem;  /* emoji grande — fácil de ver */
+  margin-bottom: var(--spacing-sm);
+  line-height: 1;
+}
+
+.card__title {
+  font-size: var(--font-size-card);
+  font-weight: 700;
+  margin: 0 0 var(--spacing-xs) 0;
+  color: var(--color-primary);
+}
+
+.card--accent .card__title {
+  color: var(--color-accent);
+}
+
+.card__desc {
+  font-size: var(--font-size-base);
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.card__cta {
+  margin-top: auto;  /* empurra o "Acessar →" para o fundo do card */
+  padding-top: var(--spacing-sm);
+  font-weight: 700;
+  font-size: var(--font-size-base);
+  color: var(--color-primary);
+}
+
+.card--accent .card__cta {
+  color: var(--color-accent);
+}
+
+
+/* --------------------------------------------------------------------------
+   7. PÁGINAS DE CONTEÚDO — LAYOUT PADRÃO (.content-article)
+
+   Esta é a classe que TODA página de módulo deve usar no <main>.
+   Duplicar um HTML e trocar o texto resulta num layout idêntico sem
+   nenhuma mudança no CSS. Esse foi o objetivo do requisito de escalabilidade.
+   -------------------------------------------------------------------------- */
+.content-article {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--spacing-lg) var(--spacing-md);
+}
+
+.content-article article {
+  background-color: var(--color-card-bg);
+  border-radius: var(--radius);
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-card);
+}
+
+/* Seções dentro do artigo — respiro entre os blocos de conteúdo */
+.content-article section {
+  margin-bottom: var(--spacing-xl);
+}
+
+.content-article section:last-of-type {
+  margin-bottom: var(--spacing-lg);
+}
+
+
+/* --------------------------------------------------------------------------
+   8. CAIXA DE DESTAQUE / REGRA DE OURO
+
+   Usada para informações críticas que precisam de atenção especial.
+   Fundo amarelo claro + borda lateral colorida é um padrão bem reconhecido.
+   -------------------------------------------------------------------------- */
+.highlight-rule {
+  background-color: var(--color-warning-bg);
+  border-left: 5px solid var(--color-warning-border);
+  border-radius: 0 var(--radius-btn) var(--radius-btn) 0;
+  padding: var(--spacing-md) var(--spacing-md);
+  margin: var(--spacing-md) 0;
+}
+
+.highlight-rule p {
+  margin: 0;
+  font-size: var(--font-size-lg);
+}
+
+.highlight-rule strong {
+  color: #7d4e00;  /* marrom escuro — contraste suficiente no fundo amarelo claro */
+}
+
+
+/* --------------------------------------------------------------------------
+   9. LISTA NUMERADA CUSTOMIZADA (passos a passo)
+
+   O <ol> padrão funciona, mas deixei com mais respiro e um estilo
+   visual mais claro para facilitar o acompanhamento passo a passo.
+   -------------------------------------------------------------------------- */
+.steps-list {
+  padding-left: var(--spacing-lg);
+  counter-reset: step-counter;  /* vou usar counter para controle total do visual */
+}
+
+.steps-list li {
+  padding: var(--spacing-sm) 0;
+  border-bottom: 1px solid var(--color-card-border);
+  font-size: var(--font-size-lg);
+}
+
+.steps-list li:last-child {
+  border-bottom: none;
+}
+
+
+/* --------------------------------------------------------------------------
+   10. BOTÃO DE VOLTAR
+
+   Padding generoso é intencional — garante área de toque de pelo menos
+   44px de altura (WCAG 2.5.5). Para alguém com tremor nas mãos, isso
+   faz diferença real.
+   -------------------------------------------------------------------------- */
+.back-btn-wrapper {
+  text-align: center;
+  margin-top: var(--spacing-xl);
+  padding-top: var(--spacing-lg);
+  border-top: 2px solid var(--color-card-border);
+}
+
+.btn-back {
+  display: inline-block;
+  background-color: var(--color-primary);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  /* Padding vertical de ~14px + fonte de 20px = altura total ~48px — acima do mínimo de 44px */
+  padding: 0.875rem 2.5rem;
+  border-radius: var(--radius-btn);
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+  /* Garante que o botão não fique pequeno demais em telas estreitas */
+  min-width: 240px;
+}
+
+.btn-back:hover,
+.btn-back:focus {
+  background-color: var(--color-primary-hover);
+  color: #ffffff;
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+.btn-back:active {
+  transform: translateY(0);
+}
+
+
+/* --------------------------------------------------------------------------
+   11. MEDIA QUERIES — TELAS MAIORES (≥ 600px)
+
+   Mobile-first: o CSS acima é para celulares. Aqui só ajusto o que
+   precisa mudar em telas maiores (tablets e desktops).
+   -------------------------------------------------------------------------- */
+@media (min-width: 600px) {
+  /* Cards em duas colunas em telas maiores */
+  .card-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Um pouco mais de padding interno nas páginas de artigo */
+  .content-article article {
+    padding: var(--spacing-xl);
+  }
+
+  /* Header com mais respiro */
+  .site-header {
+    padding: var(--spacing-lg) var(--spacing-xl);
+  }
+
+  .site-header__title {
+    font-size: var(--font-size-h1);
+  }
+}
+
+@media (min-width: 900px) {
+  /* Em desktop, um pouco mais de espaço no home */
+  .home-main {
+    padding: var(--spacing-xl) var(--spacing-lg);
+  }
+}
