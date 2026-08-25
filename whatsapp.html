@@ -1,12 +1,9 @@
 <!DOCTYPE html>
 <!--
-  whatsapp.html — Módulo: Proteção no WhatsApp (Evite Golpes)
-  Pastoral da Pessoa Idosa — Projeto Uninter
+  whatsapp.html - pagina de proteção no WhatsApp
+    Projeto da Pastoral da Pessoa Idosa / Uninter
 
-  Este arquivo segue o template padrão de "content-article".
-  Para criar uma nova aula, basta duplicar este arquivo,
-  trocar o conteúdo dentro de <article> e ajustar o <title>.
-  Não precisa mexer no CSS.
+    Usei a mesma base das outras paginas pra manter tudo parecido.
 -->
 <html lang="pt-BR">
 
@@ -21,35 +18,21 @@
 
 <body>
 
-  <!-- ===================================================================
-    HEADER — Mesmo header do index. Repito o HTML aqui porque é um
-    site estático sem componentes. Se crescer muito, valeria usar
-    JavaScript para injetar o header dinamicamente, mas por agora
-    HTML puro é a escolha certa (simples, sem dependências).
-  ==================================================================== -->
+  <!-- cabeçalho padrão do site -->
   <header class="site-header" role="banner">
     <h1 class="site-header__title">Portal de Inclusão Digital</h1>
     <p class="site-header__subtitle">Pastoral da Pessoa Idosa</p>
   </header>
 
-  <!-- ===================================================================
-    MAIN — Usa a classe .content-article que define o layout padrão
-    de todas as páginas de módulo. Layout idêntico ao de memoria.html.
-  ==================================================================== -->
+  <!-- conteudo principal da pagina -->
   <main class="content-article" id="conteudo-principal">
 
     <article aria-labelledby="titulo-pagina">
 
-      <!-- O h1 aqui é o título da página de conteúdo, não do site.
-           O h1 do site está no header. Essa hierarquia é correta —
-           cada "documento" (page) pode ter seu próprio h1. -->
+      <!-- titulo dessa aula -->
       <h1 id="titulo-pagina">Como se proteger de golpes no WhatsApp</h1>
 
-      <!-- ================================================================
-        SEÇÃO 1 — O Golpe da Mensagem Falsa
-        O tom aqui precisa ser empático, não alarmista. A ideia é
-        informar e empoderar, não assustar.
-      ================================================================= -->
+      <!-- primeira parte: explicando o golpe mais comum -->
       <section aria-labelledby="titulo-golpe">
         <h2 id="titulo-golpe">O Golpe da Mensagem Falsa</h2>
 
@@ -67,9 +50,7 @@
           mas é importante saber o que fazer antes de tomar qualquer atitude.
         </p>
 
-        <!-- Caixa de destaque para a regra mais importante da página.
-             O padrão visual (fundo amarelo + borda lateral) é reconhecível
-             e chama atenção sem ser agressivo. -->
+        <!-- deixei essa regra em destaque pq é a parte mais importante -->
         <div class="highlight-rule" role="note" aria-label="Regra de ouro">
           <p>
             <strong>🔑 Regra de Ouro:</strong> Se um filho, filha ou neto pedir
@@ -88,11 +69,7 @@
         </p>
       </section>
 
-      <!-- ================================================================
-        SEÇÃO 2 — Confirmação em Duas Etapas
-        Passo a passo numerado com <ol> — a ordem importa aqui,
-        então <ol> é mais semântico que <ul>.
-      ================================================================= -->
+      <!-- segunda parte: confirmação em duas etapas -->
       <section aria-labelledby="titulo-2etapas">
         <h2 id="titulo-2etapas">Ativando a Confirmação em Duas Etapas</h2>
 
@@ -103,11 +80,7 @@
           você sabe. É simples de ativar:
         </p>
 
-        <!--
-          <ol> é a escolha certa aqui porque a ordem dos passos importa.
-          Não tem como pular da etapa 1 para a 4, o usuário precisa
-          seguir a sequência.
-        -->
+        <!-- lista numerada pq precisa seguir a ordem -->
         <ol class="steps-list">
           <li>
             Abra o <strong>WhatsApp</strong> no seu celular e toque nos
@@ -136,11 +109,7 @@
         </p>
       </section>
 
-      <!-- ================================================================
-        BOTÃO DE RETORNO — área de toque grande, texto claro
-        O min-width de 240px está no CSS para garantir que nunca fique
-        pequenininho em telas estreitas.
-      ================================================================= -->
+      <!-- botão pra voltar pro inicio -->
       <div class="back-btn-wrapper">
         <a href="index.html" class="btn-back">
           ← Voltar para a Página Inicial
@@ -150,7 +119,7 @@
     </article>
   </main>
 
-  <!-- Footer padrão -->
+  <!-- rodapé padrão -->
   <footer class="site-footer" role="contentinfo">
     <p>Portal de Inclusão Digital &mdash; Pastoral da Pessoa Idosa</p>
     <p>Desenvolvido com carinho para facilitar a vida de quem merece todo apoio.</p>

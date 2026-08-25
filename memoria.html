@@ -1,11 +1,9 @@
 <!DOCTYPE html>
 <!--
-  memoria.html — Módulo: Limpeza de Memória (Celular Lento)
-  Pastoral da Pessoa Idosa — Projeto Uninter
+  memoria.html - pagina sobre limpeza de memoria
+    Projeto da Pastoral da Pessoa Idosa / Uninter
 
-  Template idêntico ao whatsapp.html. Isso é proposital —
-  a escalabilidade do projeto depende de manter esse padrão.
-  Nova aula = duplicar este arquivo + trocar conteúdo. Só isso.
+    Mantive o mesmo modelo das outras paginas pra não ficar cada uma de um jeito.
 -->
 <html lang="pt-BR">
 
@@ -20,32 +18,20 @@
 
 <body>
 
-  <!-- ===================================================================
-    HEADER — Mesmo padrão de todas as páginas do portal.
-    Repetir o HTML aqui é o trade-off de um site estático puro —
-    sem build tools, sem server-side includes. Vale pela simplicidade.
-  ==================================================================== -->
+  <!-- cabeçalho igual nas outras paginas -->
   <header class="site-header" role="banner">
     <h1 class="site-header__title">Portal de Inclusão Digital</h1>
     <p class="site-header__subtitle">Pastoral da Pessoa Idosa</p>
   </header>
 
-  <!-- ===================================================================
-    MAIN — Mesma classe .content-article do whatsapp.html.
-    O layout vai ser idêntico automaticamente, sem nenhuma linha a mais
-    de CSS. Esse é o ponto forte do sistema de variáveis e classes.
-  ==================================================================== -->
+  <!-- conteudo principal -->
   <main class="content-article" id="conteudo-principal">
 
     <article aria-labelledby="titulo-pagina">
 
       <h1 id="titulo-pagina">Celular Lento? Como limpar a memória</h1>
 
-      <!-- ================================================================
-        SEÇÃO 1 — Limpando o WhatsApp
-        Os "bom dias" e "boa noites" com vídeos e GIFs são um problema
-        real e muito comum nesse público. Precisei ser direto mas gentil.
-      ================================================================= -->
+      <!-- primeira parte: limpando arquivos do WhatsApp -->
       <section aria-labelledby="titulo-whatsapp">
         <h2 id="titulo-whatsapp">Limpando o WhatsApp</h2>
 
@@ -61,10 +47,7 @@
           limpar isso com segurança. Siga o caminho abaixo:
         </p>
 
-        <!-- Aqui usei uma lista não numerada porque não é passo a passo
-             sequencial — é uma sequência de navegação nos menus,
-             mas qualquer ordem alternativa também chegaria lá.
-             Na verdade, é melhor <ol> por clareza de sequência de navegação -->
+        <!-- aqui é melhor usar lista numerada pra ficar mais facil de seguir -->
         <ol class="steps-list">
           <li>
             Abra o <strong>WhatsApp</strong> e toque nos
@@ -85,8 +68,7 @@
           </li>
         </ol>
 
-        <!-- Dica complementar destacada — não é alerta crítico como a
-             "regra de ouro" do WhatsApp, mas merece um pouquinho de destaque -->
+        <!-- dica extra pra chamar um pouco mais de atenção -->
         <div class="highlight-rule" role="note" aria-label="Dica importante">
           <p>
             <strong>💡 Dica:</strong> Você pode fazer isso uma vez por mês,
@@ -97,12 +79,7 @@
         </div>
       </section>
 
-      <!-- ================================================================
-        SEÇÃO 2 — Desinstalando Aplicativos
-        Muitos idosos acumulam apps que nunca mais usam (jogos,
-        apps de delivery de quando um neto instalou, etc.).
-        A explicação "segurar o dedo" é intuitiva e já consagrada.
-      ================================================================= -->
+      <!-- segunda parte: remover aplicativos que não usa mais -->
       <section aria-labelledby="titulo-desinstalar">
         <h2 id="titulo-desinstalar">Desinstalando Aplicativos que Não Usa</h2>
 
@@ -141,8 +118,7 @@
           <strong>Nada é permanente — você pode desfazer quando quiser.</strong>
         </p>
 
-        <!-- Aviso importante — deixar claro o que NÃO desinstalar evita
-             que o usuário cometa um erro por excesso de entusiasmo -->
+        <!-- aviso importante pra pessoa não apagar algum app necessario -->
         <div class="highlight-rule" role="note" aria-label="Atenção">
           <p>
             <strong>⚠️ Atenção:</strong> Nunca desinstale aplicativos que
@@ -153,7 +129,7 @@
         </div>
       </section>
 
-      <!-- Botão de retorno — mesmo estilo do whatsapp.html -->
+      <!-- botão de voltar -->
       <div class="back-btn-wrapper">
         <a href="index.html" class="btn-back">
           ← Voltar para a Página Inicial
@@ -163,7 +139,7 @@
     </article>
   </main>
 
-  <!-- Footer padrão -->
+  <!-- rodapé padrão -->
   <footer class="site-footer" role="contentinfo">
     <p>Portal de Inclusão Digital &mdash; Pastoral da Pessoa Idosa</p>
     <p>Desenvolvido com carinho para facilitar a vida de quem merece todo apoio.</p>
