@@ -1,29 +1,13 @@
 <!DOCTYPE html>
-<!--
-  index.html — Página inicial do Portal de Inclusão Digital
-  Pastoral da Pessoa Idosa — Projeto Uninter
-
-  Esse arquivo é o ponto de entrada do site. Aqui ficam os "cards" que
-  levam o usuário para os módulos de conteúdo. A ideia é que pareça um
-  cardápio simples: você chega, vê as opções, escolhe e vai.
-
-  lang="pt-BR" é obrigatório para leitores de tela saberem o idioma
-  e pronunciarem as palavras corretamente.
--->
+<!-- Página inicial do projeto, com os cards pra entrar em cada assunto. -->
 <html lang="pt-BR">
 
 <head>
   <meta charset="UTF-8">
-  <!--
-    viewport com width=device-width é o que faz o site não aparecer
-    miniaturizado em celulares. Sem isso, o navegador mobile renderiza
-    como se fosse uma tela de desktop. initial-scale=1.0 garante zoom 1:1.
-    Removi user-scalable=no de propósito — o usuário TEM que poder dar zoom.
-  -->
+  <!-- deixa a página certa no celular e ainda permite dar zoom -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Portal de Inclusão Digital da Pastoral da Pessoa Idosa. Aprenda a usar o celular com segurança e confiança.">
-  <!-- theme-color aparece na barra de status do Android quando o site é
-       adicionado à tela inicial — detalhe pequeno mas que capricha a experiência -->
+  <!-- cor que aparece no navegador do celular -->
   <meta name="theme-color" content="#1a5276">
   <title>Portal de Inclusão Digital - Pastoral da Pessoa Idosa</title>
   <link rel="stylesheet" href="css/style.css">
@@ -31,24 +15,16 @@
 
 <body>
 
-  <!-- ===================================================================
-    HEADER — Cabeçalho de identificação do portal
-    role="banner" é redundante para <header> fora de um article/section,
-    mas deixei explícito pra reforçar o entendimento do código.
-  ==================================================================== -->
+  <!-- cabeçalho do site -->
   <header class="site-header" role="banner">
     <h1 class="site-header__title">Portal de Inclusão Digital</h1>
     <p class="site-header__subtitle">Pastoral da Pessoa Idosa</p>
   </header>
 
-  <!-- ===================================================================
-    MAIN — Conteúdo principal da página
-    O role="main" é implícito no <main>, mas não custa reforçar.
-  ==================================================================== -->
+  <!-- conteúdo principal da página -->
   <main class="home-main" id="conteudo-principal">
 
-    <!-- Introdução empática — o tom aqui é importante.
-         Não é manual técnico, é conversa com um amigo. -->
+    <!-- uma introdução simples antes dos cards -->
     <section class="home-intro" aria-labelledby="titulo-intro">
       <h2 class="home-intro__title" id="titulo-intro">Bem-vindo(a)!</h2>
       <p class="home-intro__text">
@@ -57,21 +33,12 @@
       </p>
     </section>
 
-    <!-- ================================================================
-      CARDS DE NAVEGAÇÃO
-      Usei <nav> com aria-label porque é uma navegação secundária
-      (a principal seria um menu de páginas, que aqui são os próprios cards).
-      Cada card é um <a> estilizado — semanticamente correto, funciona
-      no teclado e leitores de tela anunciam como "link".
-    ================================================================= -->
+    <!-- cards de navegação, cada um abre uma parte do projeto -->
     <nav aria-label="Módulos de aprendizagem">
-      <!--
-        A lista <ul> dentro do <nav> é o padrão recomendado para conjuntos
-        de links de navegação. O list-style é removido no CSS.
-      -->
+      <!-- deixei em lista porque achei mais organizado no html -->
       <ul class="card-grid" role="list">
 
-        <!-- Card 1: Módulo WhatsApp -->
+        <!-- primeiro card: whatsapp -->
         <li>
           <a href="whatsapp.html" class="card card--primary" aria-describedby="desc-whatsapp">
             <span class="card__icon" aria-hidden="true">🛡️</span>
@@ -84,7 +51,7 @@
           </a>
         </li>
 
-        <!-- Card 2: Módulo Memória -->
+        <!-- segundo card: memoria -->
         <li>
           <a href="memoria.html" class="card card--accent" aria-describedby="desc-memoria">
             <span class="card__icon" aria-hidden="true">📱</span>
@@ -97,14 +64,38 @@
           </a>
         </li>
 
+        <!-- terceiro card: links falsos -->
+        <li>
+          <a href="links-seguros.html" class="card card--primary" aria-describedby="desc-links">
+            <span class="card__icon" aria-hidden="true">🔗</span>
+            <span class="card__title">Golpes de Link e Sites Falsos</span>
+            <p class="card__desc" id="desc-links">
+              Aprenda a reconhecer links perigosos e sites falsos para não
+              cair em golpes e não perder dinheiro.
+            </p>
+            <span class="card__cta" aria-hidden="true">Acessar →</span>
+          </a>
+        </li>
+
+        <!-- ultimo card: senha forte -->
+        <li>
+          <a href="senha-forte.html" class="card card--accent" aria-describedby="desc-senha">
+            <span class="card__icon" aria-hidden="true">🔒</span>
+            <span class="card__title">Senha Forte e Conta Protegida</span>
+            <p class="card__desc" id="desc-senha">
+              Crie uma senha forte e fácil de lembrar para proteger suas
+              contas e o seu dinheiro.
+            </p>
+            <span class="card__cta" aria-hidden="true">Acessar →</span>
+          </a>
+        </li>
+
       </ul>
     </nav>
 
   </main>
 
-  <!-- ===================================================================
-    FOOTER — Rodapé com informações do projeto
-  ==================================================================== -->
+  <!-- rodapé, igual nas outras páginas -->
   <footer class="site-footer" role="contentinfo">
     <p>
       Portal de Inclusão Digital &mdash; Pastoral da Pessoa Idosa
